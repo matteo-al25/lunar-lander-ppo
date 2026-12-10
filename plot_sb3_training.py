@@ -9,7 +9,7 @@ results = data["results"]
 print(results.shape)
 print(timesteps[-1])
 print(f"{np.mean(results[-1]):.1f}")
-
+print(f"Last test round at {timesteps[-1]} steps: average {results[-1].mean():.1f}")
 
 means = results.mean(axis=1)
 stds = results.std(axis=1)

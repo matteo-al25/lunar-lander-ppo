@@ -12,3 +12,4 @@ for episode in range(3):
         obs, reward, terminated, truncated, info = env.step(action)
 
 env.close()
+model = PPO.load("models/sb3/checkpoints/ppo_200000_steps")
