@@ -202,7 +202,7 @@ envs.close()
 own = np.load("logs/own/evaluations.npz")
 fig, ax = plt.subplots(figsize=(10, 5.5))
 ax.plot(own["timesteps"], own["results"].mean(axis=1), color="tab:purple", marker="o",
-        linewidth=2, label="My PPO (from scratch)")
+        linewidth=2, label="My PPO")
 if os.path.exists("logs/sb3/evaluations.npz"):
     sb3 = np.load("logs/sb3/evaluations.npz")
     ax.plot(sb3["timesteps"], sb3["results"].mean(axis=1), color="tab:blue", marker="o",
