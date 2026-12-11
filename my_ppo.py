@@ -25,7 +25,7 @@ vf_coef = 0.5
 max_grad_norm = 0.5
 eval_every = 3
 checkpoint_every = 6
-n_eval_games = 20
+n_eval_games = 50
 reward_threshold = 200
 seed = 42
 
@@ -190,9 +190,7 @@ for rollout in range(1, num_rollouts + 1):
             best_mean = mean_score
             torch.save(agent.state_dict(), "models/own/best_model.pt")
             print("  New best model saved")
-        if mean_score >= reward_threshold:
-            print(f"  Test average reached {reward_threshold}: stopping training")
-            break
+        
 
 torch.save(agent.state_dict(), "models/own/ppo_final.pt")
 envs.close()
@@ -210,7 +208,7 @@ if os.path.exists("logs/sb3/evaluations.npz"):
 ax.axhline(reward_threshold, color="tab:green", linestyle="--", linewidth=2, label="Solved threshold: 200")
 ax.axhline(-176.3, color="tab:red", linestyle=":", linewidth=2, label="Random agent: -176.3")
 ax.set_xlabel("Training steps")
-ax.set_ylabel("Average score of 20 test games")
+ax.set_ylabel(f"Average score of {n_eval_games} test games")
 ax.set_title("Lunar Lander: my PPO vs SB3 PPO, same settings")
 ax.xaxis.set_major_formatter(lambda x, pos: f"{x/1000:.0f}k")
 ax.legend(loc="lower right")
