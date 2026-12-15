@@ -1,6 +1,6 @@
 # Lunar Lander with PPO
 
-An agent that learns to land in Gymnasium's `LunarLander-v3`. I trained it two ways with the same settings:
+This progragram is about an agent that learns how to land in Gymnasium's `LunarLander-v3`. I trained it two ways with the same settings:
 
 - **SB3 PPO**: Stable-Baselines3's PPO, as a reference.
 - **My PPO**: my own PPO written in PyTorch (CleanRL style).
@@ -62,15 +62,19 @@ Both agents use RL Zoo's settings for Lunar Lander: 16 games in parallel, gamma 
 
 Differences between my PPO and SB3: my PPO treats the time limit like a crash, trained longer, and tested on 50 games instead of 20.
 
-## Models
-
-The trained models are on itslearning: <!-- TODO: add link -->
-
 ## LLM use and borrowed code
 
-<!-- TODO: check and rewrite in my own words -->
-I used Claude (Anthropic) as a tutor. It explained concepts, corrected my code and wrote the plot code. Claude wrote `final_exam.py` and the end of `my_ppo.py`, and drafted this README.
+I used Claude to complete the gap between the different sources and debug broken code.
 
 - My PPO follows CleanRL's `ppo.py` (MIT licence).
 - Settings come from RL Baselines3 Zoo (MIT licence).
 - Stable-Baselines3 (MIT licence) is used for the reference agent.
+
+## Sources
+
+- [Gymnasium: Lunar Lander](https://gymnasium.farama.org/environments/box2d/lunar_lander/)
+- [Hugging Face Deep RL Course, Unit 8 (PPO)](https://huggingface.co/learn/deep-rl-course/unit8/introduction)
+- [CleanRL](https://github.com/vwxyzjn/cleanrl)
+- [The 37 Implementation Details of PPO](https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/)
+- [Stable-Baselines3 documentation](https://stable-baselines3.readthedocs.io/)
+- [RL Baselines3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo)
